@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="개인 링크 모음">
+<title>Link.zip</title>
+<link rel="icon" href="data:,">
+<style>
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Ribbon (deal 2/3, seed dark-starfield-bookmark-manager-ade2·90795c34·2026-12-11·r0)
+ * nav: top bar · signature: view tabs carrying their counts · states: empty, loading, error, full, editing · ribbon: two-in-the-morning
+ * axes: dark/system-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a two-pane manager is the familiar shape; kept it because the user asked for it */
+/* Hallmark · answered F4 · the current folder is a soft tint, not a second filled button */
+/* Hallmark · answered F21 · the h3 is inside the bookmark export string, not a page heading */
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
+  --text-sm: 0.8125rem; --text-md: 0.9375rem; --text-lg: 1.0625rem; --text-xl: 1.3rem;
+  --font-display: "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  --font-outlier: Consolas, "Cascadia Mono", "Malgun Gothic", monospace;
+  --color-paper: oklch(13.2% 0.022 258); --color-paper-2: oklch(17% 0.022 258); --color-paper-3: oklch(22% 0.024 258);
+  --color-panel: oklch(16% 0.022 258 / 0.86);
+  --color-ink: oklch(93.5% 0.012 85); --color-muted: oklch(72% 0.02 255);
+  --color-rule: oklch(29% 0.022 258); --color-edge: oklch(56% 0.024 255);
+  --color-accent: oklch(82% 0.095 68); --color-accent-ink: oklch(20% 0.03 62); --color-accent-soft: oklch(82% 0.095 68 / 0.14);
+  --color-focus: oklch(82% 0.095 68); --color-error: oklch(76% 0.14 27);
+  --color-star: oklch(90% 0.025 250); --color-meteor: oklch(94% 0.03 80); --color-backdrop: oklch(6% 0.02 258 / 0.7);
+  --edge-light: inset 0 1px 0 oklch(95% 0.02 255 / 0.07);
+  --radius-card: 14px; --radius-part: 6px; --radius-pill: 999px;
+  --control: 36px; --dur-micro: 120ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-edge) transparent; background: var(--color-paper); }
+body { margin: 0; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; caret-color: var(--color-accent); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 600; line-height: 1.3; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: var(--text-lg); white-space: nowrap; }
+h2 { font-size: var(--text-lg); }
+p { margin: 0; text-wrap: pretty; }
+ul { list-style: none; margin: 0; padding: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: var(--control); padding: 0 var(--space-md); border: 1px solid var(--color-edge); border-radius: var(--radius-pill); background: var(--color-paper-2); box-shadow: var(--edge-light); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; background: var(--color-paper-2); }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+.btn-primary:hover { background: var(--color-accent); filter: brightness(1.08); }
+.btn-primary:disabled { background: var(--color-accent); }
+.btn-danger { color: var(--color-error); }
+.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; border: 1px solid transparent; border-radius: var(--radius-part); background: none; color: var(--color-muted); cursor: pointer; }
+.icon-btn:hover { background: var(--color-paper-3); color: var(--color-ink); }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+input[type="search"], input[type="text"] { height: var(--control); min-width: 0; padding: 0 var(--space-sm); border: 1px solid var(--color-edge); border-radius: var(--radius-part); background: var(--color-paper); }
+input:disabled { opacity: 0.45; cursor: not-allowed; }
+input::placeholder { color: var(--color-muted); }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--color-accent); cursor: pointer; }
+
+.app { height: 100dvh; width: 100%; max-width: 1440px; margin-inline: auto; padding: var(--space-md) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+.bar { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.bar .spacer { flex: 1; }
+.bar input[type="search"] { width: 260px; flex: 0 1 260px; }
+.add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: 0; }
+#add-url { flex: 3 1 260px; }
+#add-name { flex: 1 1 140px; }
+#add-memo { flex: 2 1 200px; }
+.add .error { flex-basis: 100%; }
+textarea { width: 100%; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-edge); border-radius: var(--radius-part); background: var(--color-paper); resize: vertical; }
+.menu { position: fixed; inset: auto; margin: 0; padding: var(--space-xs); min-width: 220px; color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-edge); border-radius: var(--radius-card); }
+.menu:popover-open { display: flex; flex-direction: column; }
+.menu > button { min-height: var(--control); padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-part); background: none; text-align: left; cursor: pointer; }
+.menu > button:hover { background: var(--color-paper-3); }
+.menu > button:active { background: var(--color-paper); }
+.menu .opt { padding: 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+hr { width: 100%; margin: var(--space-2xs) 0; border: 0; border-top: 1px solid var(--color-rule); }
+.deck { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; border-bottom: 1px solid var(--color-rule); }
+.tabs { display: flex; flex-wrap: wrap; }
+.tab { display: flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-md); border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-muted); cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.tab:active { background: var(--color-paper-3); }
+.tab[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.tab b { font-size: var(--text-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+.totals { display: flex; gap: var(--space-lg); margin: 0; padding: var(--space-xs) var(--space-2xs); }
+.totals div { display: flex; align-items: baseline; gap: var(--space-xs); }
+.totals dt { color: var(--color-muted); }
+.totals dd { margin: 0; font-size: var(--text-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: var(--space-md); }
+.panes.solo { grid-template-columns: minmax(0, 1fr); }
+.pane { min-height: 0; background: var(--color-panel); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.tree { display: flex; flex-direction: column; overflow: hidden; }
+.tree-scroll { flex: 1; min-height: 0; overflow: auto; padding: var(--space-xs); }
+.tree > .btn { margin: var(--space-xs); }
+.node .lead { display: grid; place-items: center; width: 24px; height: 32px; flex: none; color: var(--color-muted); }
+.node .lead svg, .row.folder-row > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.tree ul ul { padding-left: var(--space-md); }
+.node { display: flex; align-items: center; border-radius: var(--radius-part); }
+.node .twist { width: 24px; height: 32px; }
+.node .twist svg { transition: transform var(--dur-micro) var(--ease-out); }
+.node .twist[aria-expanded="true"] svg { transform: rotate(90deg); }
+.node .twist[data-leaf] { visibility: hidden; }
+.folder-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-xs); height: 32px; padding: 0 var(--space-xs); border: 0; border-radius: var(--radius-part); background: none; text-align: left; cursor: pointer; }
+.folder-btn:hover { background: var(--color-paper-3); }
+.folder-btn:active { background: var(--color-paper-2); }
+.folder-btn span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-btn .num { color: var(--color-muted); font-size: var(--text-sm); }
+.folder-btn[aria-current="true"] { background: var(--color-accent-soft); color: var(--color-accent); }
+.drop-over { outline: 2px dashed var(--color-accent); outline-offset: -2px; }
+
+.main { display: flex; flex-direction: column; overflow: hidden; }
+.head { display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; min-height: 56px; padding: var(--space-xs) var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.head h2 { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head h2 input { width: 100%; outline-offset: -2px; }
+.head > input[type="checkbox"] { margin-right: var(--space-xs); }
+.list { flex: 1; overflow: auto; }
+.row { display: grid; grid-template-columns: 16px 16px minmax(0, 1fr) minmax(0, 11rem) 6.5rem 32px 32px 32px; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.row:hover { background: var(--color-paper-2); }
+.row.selected { background: var(--color-accent-soft); }
+.row[draggable="true"] { cursor: grab; }
+.star[aria-pressed="true"] { color: var(--color-accent); }
+.star[aria-pressed="true"] svg { fill: currentColor; }
+.opt { display: flex; align-items: center; gap: var(--space-xs); min-height: var(--control); white-space: nowrap; cursor: pointer; }
+.row .fav { width: 16px; height: 16px; }
+.row .text { min-width: 0; }
+.row .body-col { cursor: pointer; }
+.row .name-line { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
+.tag { flex: none; padding: 0 var(--space-xs); border: 1px solid var(--color-edge); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-muted); }
+.row .memo { font-size: var(--text-sm); }
+.note.on { color: var(--color-accent); }
+.memo-edit { display: flex; align-items: flex-end; gap: var(--space-xs); padding: var(--space-xs) var(--space-md) var(--space-sm) calc(var(--space-md) + 56px); border-bottom: 1px solid var(--color-rule); }
+.row .name, .row .url, .row .where, .row .domain, .row .memo { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .url { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); user-select: text; }
+.row .where, .row .domain, .row .date { font-size: var(--text-sm); color: var(--color-muted); }
+.row .domain { color: var(--color-ink); }
+.row .date { text-align: right; font-variant-numeric: tabular-nums; }
+.row input[type="text"] { width: 100%; }
+.row.folder-row .folder-btn { grid-column: 3 / 6; padding: 0; height: auto; min-height: 32px; }
+.row.folder-row .folder-btn:hover { background: none; text-decoration: underline; }
+.row.folder-row > svg { color: var(--color-muted); grid-column: 2; }
+.row.empty-row { grid-template-columns: minmax(0, 1fr) auto; }
+
+.group { border-bottom: 1px solid var(--color-rule); }
+.group-head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); }
+.group-head .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-head .url { font-family: var(--font-outlier); font-size: var(--text-sm); }
+.group-head .times { color: var(--color-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group-toggle { flex: 1; min-width: 0; display: flex; gap: var(--space-xs); height: 32px; align-items: center; padding: 0 var(--space-xs); border: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--radius-part); }
+.group-toggle .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-toggle svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform var(--dur-micro) var(--ease-out); }
+.group-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.group-toggle:hover { background: var(--color-paper-3); }
+.group-toggle:active { background: var(--color-paper); }
+
+.empty { margin: auto; display: grid; justify-items: center; gap: var(--space-md); padding: var(--space-xl); text-align: center; color: var(--color-muted); }
+body.file-over .panes { outline: 2px dashed var(--color-accent); outline-offset: 4px; }
+.error { color: var(--color-error); }
+
+dialog { width: min(520px, calc(100% - 32px)); max-height: 80dvh; padding: 0; color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-edge); border-radius: var(--radius-card); box-shadow: var(--edge-light); }
+dialog::backdrop { background: var(--color-backdrop); }
+dialog form { display: flex; flex-direction: column; max-height: 80dvh; }
+dialog h2, dialog .body { padding: var(--space-md) var(--space-lg); }
+dialog .body { overflow: auto; padding-top: 0; }
+dialog label { display: flex; align-items: center; gap: var(--space-xs); min-height: 32px; cursor: pointer; }
+dialog .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--color-rule); }
+
+@media (max-width: 60rem) {
+  .app { height: auto; min-height: 100dvh; padding: var(--space-sm) var(--space-md); }
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .tree { max-height: 30dvh; }
+  .list { max-height: 70dvh; }
+  .row { grid-template-columns: 16px 16px minmax(0, 1fr) 32px 32px 32px; }
+  .row .date { display: none; }
+  .row .domain-col { order: 1; grid-column: 3 / -1; }
+  .memo-edit { padding-left: var(--space-md); }
+  .row.folder-row .folder-btn { grid-column: 3; }
+  .bar input[type="search"] { flex: 1 1 100%; order: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<noscript><p class="empty error">자바스크립트가 꺼져 있어 링크를 불러올 수 없습니다.</p></noscript>
+
+<div class="app">
+  <header class="bar">
+    <h1>Link.zip</h1>
+    <span class="spacer"></span>
+    <input id="search" type="search" placeholder="이름, 주소, 메모 검색" aria-label="이름, 주소, 메모 검색">
+    <button id="undo" class="btn" type="button" disabled>실행 취소</button>
+    <button id="import-btn" class="btn" type="button" popovertarget="import-menu">불러오기</button>
+    <button id="export-btn" class="btn" type="button" popovertarget="export-menu">내보내기</button>
+    <input id="file" type="file" hidden>
+  </header>
+  <div popover id="import-menu" class="menu">
+    <button type="button" data-accept=".html,.htm,text/html">즐겨찾기 HTML</button>
+    <button type="button" data-accept=".json,application/json">백업 JSON</button>
+  </div>
+  <div popover id="export-menu" class="menu">
+    <button type="button" id="export-json">백업 JSON</button>
+    <hr>
+    <button type="button" id="export-html">북마크 HTML</button>
+    <label class="opt"><input id="with-fav" type="checkbox" checked>자주 가는 페이지 폴더</label>
+  </div>
+
+  <form class="add" id="add" novalidate>
+    <input id="add-url" type="text" placeholder="주소" aria-label="주소" autocomplete="off" spellcheck="false">
+    <input id="add-name" type="text" placeholder="이름" aria-label="이름" autocomplete="off">
+    <input id="add-memo" type="text" placeholder="메모" aria-label="메모" autocomplete="off" maxlength="2000">
+    <button class="btn btn-primary">추가</button>
+    <button class="btn" type="button" id="bulk">일괄 추가</button>
+    <p class="error" id="add-error" role="alert" hidden></p>
+  </form>
+
+  <div class="deck">
+    <div class="tabs" role="tablist" aria-label="보기">
+      <button class="tab" role="tab" type="button" data-view="star">자주 가는 <b id="n-star">0</b></button>
+      <button class="tab" role="tab" type="button" data-view="folder">전체 <b id="n-links">0</b></button>
+      <button class="tab" role="tab" type="button" data-view="inbox">정리할 링크 <b id="n-inbox">0</b></button>
+      <button class="tab" role="tab" type="button" data-view="dup">중복 <b id="n-dup">0</b></button>
+      <button class="tab" role="tab" type="button" data-view="empty">빈 폴더 <b id="n-empty">0</b></button>
+      <button class="tab" role="tab" type="button" data-view="domain">도메인별</button>
+    </div>
+    <dl class="totals">
+      <div><dt>폴더</dt><dd id="n-folders">0</dd></div>
+    </dl>
+  </div>
+
+  <div class="panes">
+    <nav class="pane tree" aria-label="폴더">
+      <div class="tree-scroll" id="tree"></div>
+      <button class="btn" type="button" id="new-folder">새 폴더</button>
+    </nav>
+    <section class="pane main">
+      <div class="head" id="head"></div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+
+<script id="core">
+/* 파싱, 내보내기, 정리 로직. DOM을 쓰지 않는다. */
+const Core = (() => {
+  let seq = 0;
+  const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+  const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+    if (e[0] !== '#') return ENTITY[e.toLowerCase()];
+    const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+    return n <= 0x10ffff ? String.fromCodePoint(n) : m;
+  });
+  const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const ATTRS = String.raw`((?:\s+[^\s=>"'\/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))?)*)\s*`;
+  const TOKEN = new RegExp(String.raw`<(H3|A)\b${ATTRS}>([\s\S]*?)<\/\1\s*>|<(\/?)DL\b[^>]*>|<DD>([^<]*)`, 'gi');
+  const ATTR = /([^\s=>"'\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+)))?/g;
+
+  /* 속성 값은 원문 그대로 보관한다. 엣지는 HREF의 & 를 이스케이프하지 않는다. */
+  const readAttrs = s => [...s.matchAll(ATTR)].map(m => [m[1].toUpperCase(), m[2] ?? m[3] ?? m[4] ?? '']);
+  const attr = (node, name) => node.attrs.find(a => a[0] === name)?.[1] ?? '';
+
+  const folder = (name, attrs = []) => ({ id: ++seq, type: 'folder', name, attrs, children: [] });
+
+  function parse(text) {
+    text = text.replace(/^﻿/, '');
+    const start = text.search(/<DL\b/i);
+    if (start < 0 || !/NETSCAPE-Bookmark-file|<DT>/i.test(text)) throw new Error('북마크 HTML 파일이 아닙니다.');
+    const root = folder('즐겨찾기');
+    const stack = [];
+    let pending = null, last = null, closed = false;
+    TOKEN.lastIndex = 0;
+    const body = text.slice(start);
+    for (const m of body.matchAll(TOKEN)) {
+      const [, tag, rawAttrs, inner, slash, dd] = m;
+      const here = stack[stack.length - 1];
+      if (tag) {
+        if (!here) continue;
+        const name = decode(inner);
+        if (tag.toUpperCase() === 'H3') {
+          pending = last = folder(name, readAttrs(rawAttrs));
+        } else {
+          pending = null;
+          last = { id: ++seq, type: 'link', name, attrs: readAttrs(rawAttrs) };
+        }
+        here.children.push(last);
+      } else if (dd !== undefined) {
+        if (last) last.desc = dd.trim();
+      } else if (slash) {
+        stack.pop();
+        pending = null;
+        if (!stack.length) { closed = true; break; }
+      } else {
+        stack.push(pending || here || root);
+        pending = null;
+      }
+    }
+    if (!closed) throw new Error('파일이 중간에 끊겨 있습니다.');
+    return { preamble: text.slice(0, start), eol: text.includes('\r\n') ? '\r\n' : '\n', root };
+  }
+
+  function serialize(doc) {
+    const out = [];
+    const attrs = n => n.attrs.map(([k, v]) => ` ${k}="${v.replace(/"/g, '&quot;')}"`).join('');
+    const list = (node, depth) => {
+      const pad = '    '.repeat(depth);
+      out.push(`${pad}<DL><p>`);
+      for (const c of node.children) {
+        const p = pad + '    ';
+        if (c.type === 'folder') {
+          out.push(`${p}<DT><H3${attrs(c)}>${encode(c.name)}</H3>`);
+          if (c.desc) out.push(`${p}<DD>${c.desc}`);
+          list(c, depth + 1);
+        } else {
+          out.push(`${p}<DT><A${attrs(c)}>${encode(c.name)}</A>`);
+          if (c.desc) out.push(`${p}<DD>${c.desc}`);
+        }
+      }
+      out.push(`${pad}</DL><p>`);
+    };
+    list(doc.root, 0);
+    return doc.preamble + out.join(doc.eol) + doc.eol;
+  }
+
+  /* 모든 노드를 부모, 경로와 함께 순서대로 돌려준다. 루트 자신은 제외. */
+  function entries(root) {
+    const out = [];
+    const walk = (f, path) => {
+      for (const node of f.children) {
+        out.push({ node, parent: f, path });
+        if (node.type === 'folder') walk(node, [...path, node.name]);
+      }
+    };
+    walk(root, []);
+    return out;
+  }
+  const find = (root, id) => id === root.id ? root : entries(root).find(e => e.node.id === id)?.node;
+  const countLinks = f => f.children.reduce((n, c) => n + (c.type === 'link' ? 1 : countLinks(c)), 0);
+  const isToolbar = n => attr(n, 'PERSONAL_TOOLBAR_FOLDER').toLowerCase() === 'true';
+
+  const href = link => attr(link, 'HREF');
+  function urlKey(link) {
+    try { return new URL(href(link)).href; } catch { return href(link); }
+  }
+  function domain(link) {
+    try {
+      const u = new URL(href(link));
+      return u.hostname ? u.hostname.replace(/^www\./, '') : u.protocol;
+    } catch { return '주소 오류'; }
+  }
+
+  function groupBy(root, key) {
+    const map = new Map();
+    for (const e of entries(root)) {
+      if (e.node.type !== 'link') continue;
+      const k = key(e.node);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(e);
+    }
+    return map;
+  }
+  const FAV_NAME = '자주 가는 페이지';
+  /* 화면과 내보내기에서 쓰는 이름. 저장 데이터에는 예전 이름을 그대로 쓴다. */
+  const INBOX_NAME = '정리할 링크', STORED_INBOX_NAME = '수집함';
+  const STORE_APP = 'link-box', STORE_VERSION = 2;
+  const PREAMBLE = [
+    '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
+    '<!-- This is an automatically generated file.',
+    '     It will be read and overwritten.',
+    '     DO NOT EDIT! -->',
+    '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
+    '<TITLE>Bookmarks</TITLE>',
+    '<H1>Bookmarks</H1>',
+  ].join('\r\n') + '\r\n';
+  const seconds = () => Math.floor(Date.now() / 1000);
+  const dated = now => [['ADD_DATE', String(now)], ['LAST_MODIFIED', String(now)]];
+
+  /* ---------- 정리할 링크 (시스템 폴더) ---------- */
+  const isInbox = n => n.system === 'inbox';
+  const inbox = root => root.children.find(isInbox);
+  const newInbox = () => ({ ...folder(INBOX_NAME, dated(seconds())), system: 'inbox' });
+  function emptyLibrary() {
+    const root = folder('전체');
+    root.children.push(newInbox());
+    return { root, stars: new Set() };
+  }
+
+  const links = root => entries(root).filter(e => e.node.type === 'link');
+  const duplicates = root => [...groupBy(root, urlKey)].filter(([, v]) => v.length > 1);
+  const starred = (root, stars) => links(root).filter(e => stars.has(urlKey(e.node)));
+  const domains = root => [...groupBy(root, domain)].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  const emptyFolders = root => entries(root).filter(e => e.node.type === 'folder' && !isToolbar(e.node) && !isInbox(e.node) && countLinks(e.node) === 0);
+  function stats(root) {
+    const all = entries(root);
+    return {
+      links: all.filter(e => e.node.type === 'link').length,
+      folders: all.filter(e => e.node.type === 'folder' && !isInbox(e.node)).length,
+      duplicates: duplicates(root).length,
+      empty: emptyFolders(root).length,
+    };
+  }
+  const matches = (node, q) => !q || [node.name, node.type === 'link' ? href(node) : '', node.memo || ''].some(s => s.toLowerCase().includes(q));
+
+  /* 중복마다 하나를 남기고 나머지를 고른다. 남는 쪽에 없는 메모를 가진 항목은 고르지 않는다. */
+  function extraCopies(root) {
+    const ids = new Set();
+    for (const [, group] of duplicates(root)) {
+      const keep = (group.find(e => e.node.memo) || group.find(e => !isInbox(e.parent)) || group[0]).node;
+      for (const { node } of group) if (node !== keep && (!node.memo || node.memo === keep.memo)) ids.add(node.id);
+    }
+    return ids;
+  }
+
+  /* ---------- 고치기 ---------- */
+  function remove(root, ids) {
+    root.children = root.children.filter(c => !ids.has(c.id));
+    for (const c of root.children) if (c.type === 'folder') remove(c, ids);
+  }
+  function move(root, ids, targetId) {
+    const target = find(root, targetId);
+    if (!target || target.type !== 'folder') return 0;
+    const moving = links(root).filter(e => ids.has(e.node.id) && e.parent.id !== targetId).map(e => e.node);
+    remove(root, new Set(moving.map(n => n.id)));
+    target.children.push(...moving);
+    return moving.length;
+  }
+  function addFolder(root, parentId, name, now = seconds()) {
+    const parent = find(root, parentId);
+    if (!parent || parent.type !== 'folder' || isInbox(parent)) return null;
+    const node = folder(name, dated(now));
+    parent.children.push(node);
+    return node;
+  }
+  /* toInbox: 안의 링크를 정리할 링크로 옮기고 폴더 구조만 없앤다. */
+  function deleteFolder(root, id, toInbox) {
+    const e = entries(root).find(x => x.node.id === id && x.node.type === 'folder');
+    if (!e || isToolbar(e.node) || isInbox(e.node)) return false;
+    if (toInbox) inbox(root).children.push(...links(e.node).map(x => x.node));
+    e.parent.children.splice(e.parent.children.indexOf(e.node), 1);
+    return true;
+  }
+  /* 문자열(아이콘 등)은 공유하고 구조만 복사한다. */
+  const clone = n => ({ ...n, attrs: n.attrs, ...(n.children && { children: n.children.map(clone) }) });
+  /* 라이브러리에서 사라진 주소의 별표를 지운다. 아직 불러오지 않은 주소의 별표는 둔다. */
+  function pruneStars(beforeRoot, lib) {
+    const left = new Set(links(lib.root).map(e => urlKey(e.node)));
+    for (const e of links(beforeRoot)) {
+      const key = urlKey(e.node);
+      if (!left.has(key)) lib.stars.delete(key);
+    }
+  }
+
+  /* ---------- 추가 ---------- */
+  const SCHEME = /^(?:(?:https?|ftp|file):\/\/|(?:edge|chrome|about|mailto|javascript):)/i;
+  const HOST = /^(?:(?:[\p{L}\p{N}_-]+\.)+(?:[a-z]{2,}|한국)|localhost|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?:[/?#]\S*)?$/iu;
+  const escapeUrl = s => s.replace(/["<>\s]/g, c => encodeURIComponent(c));
+  function toUrl(token) {
+    const t = token.replace(/^<|>$/g, '');
+    const full = SCHEME.test(t) ? t : HOST.test(t) ? 'https://' + t : null;
+    if (!full) return null;
+    try { new URL(full); } catch { return null; }
+    return escapeUrl(full);
+  }
+  /* "주소" 또는 "이름 주소" 한 줄. */
+  function parseLine(line) {
+    const text = line.trim();
+    if (/^javascript:/i.test(text)) return { name: '', url: escapeUrl(text) };
+    const words = text.split(/\s+/);
+    const at = toUrl(words[words.length - 1]) ? words.length - 1 : toUrl(words[0]) ? 0 : -1;
+    if (at < 0) return null;
+    return { name: words.filter((_, i) => i !== at).join(' '), url: toUrl(words[at]) };
+  }
+  function parseBulk(text) {
+    const items = [], bad = [];
+    text.split(/\r?\n/).forEach((line, i) => {
+      if (!line.trim()) return;
+      const item = parseLine(line);
+      if (item) items.push(item); else bad.push(i + 1);
+    });
+    return { items, bad };
+  }
+  function addLinks(lib, items, now = seconds()) {
+    const made = items.map(({ url, name, memo }) => {
+      const node = { id: ++seq, type: 'link', name: name.trim(), attrs: [['HREF', url], ['ADD_DATE', String(now)]] };
+      node.name ||= domain(node);
+      if (memo) node.memo = memo;
+      return node;
+    });
+    inbox(lib.root).children.unshift(...made);
+    return made;
+  }
+
+  /* ---------- 합치기 ---------- */
+  /* 폴더는 같은 이름끼리 합친다. 같은 폴더 경로에 같은 주소, 같은 이름이 이미 있으면 넣지 않는다. */
+  const itemKey = (path, node) => JSON.stringify([...path, urlKey(node), node.name]);
+  function merge(lib, source) {
+    const existing = new Map(links(lib.root).map(e => [itemKey(e.path, e.node), e.node]));
+    const result = { added: 0, skipped: 0 };
+    const walk = (target, from, path, top) => {
+      const used = new Set();
+      for (const child of from.children) {
+        if (child.type === 'folder') {
+          const subs = target.children.filter(c => c.type === 'folder' && !used.has(c));
+          let into;
+          if (top && (isInbox(child) || child.name === INBOX_NAME || child.name === STORED_INBOX_NAME)) into = inbox(target);
+          else if (top && isToolbar(child)) into = subs.find(isToolbar) || subs.find(c => c.name === child.name);
+          else into = subs.find(c => c.name === child.name && !isInbox(c));
+          if (!into) {
+            into = { ...child, id: ++seq, children: [] };
+            delete into.system;
+            target.children.push(into);
+          }
+          used.add(into);
+          walk(into, child, [...path, into.name], false);
+          continue;
+        }
+        const match = existing.get(itemKey(path, child));
+        if (match) {
+          if (child.memo && !(match.memo || '').includes(child.memo)) match.memo = match.memo ? `${match.memo}\n${child.memo}` : child.memo;
+          result.skipped++;
+          continue;
+        }
+        target.children.push({ ...child, id: ++seq });
+        result.added++;
+      }
+    };
+    walk(lib.root, source, [], true);
+    return result;
+  }
+  function mergeBackup(lib, other) {
+    const result = merge(lib, other.root);
+    for (const key of other.stars) lib.stars.add(key);
+    return result;
+  }
+
+  /* ---------- 자주 가는 페이지 폴더 ---------- */
+  const favHost = root => root.children.find(c => c.type === 'folder' && isToolbar(c)) || root;
+  const favFolder = root => favHost(root).children.find(c => c.type === 'folder' && c.name === FAV_NAME);
+  /* 복사본: 자주 가는 페이지 폴더에 바로 들어 있고, 같은 주소가 그 밖에도 있는 항목. */
+  function copies(root) {
+    const direct = new Set(favFolder(root)?.children.filter(c => c.type === 'link'));
+    if (!direct.size) return new Set();
+    const outside = new Set(links(root).filter(e => !direct.has(e.node)).map(e => urlKey(e.node)));
+    return new Set([...direct].filter(n => outside.has(urlKey(n))).map(n => n.id));
+  }
+  /* 내보내기용 사본을 만든다. 폴더 안의 이전 복사본은 새로 만들고, 그 폴더에만 있는 항목은 남긴다. */
+  function withFavorites(doc, stars, now = seconds()) {
+    const root = clone(doc.root);
+    const skip = copies(root);
+    const picked = new Map();
+    for (const { node } of starred(root, stars)) if (!skip.has(node.id) && !picked.has(urlKey(node))) picked.set(urlKey(node), node);
+    if (!picked.size) return doc;
+    const host = favHost(root);
+    const fav = favFolder(root) || folder(FAV_NAME, dated(now));
+    const kept = fav.children.filter(c => c.type === 'folder' || (!skip.has(c.id) && !picked.has(urlKey(c))));
+    fav.children = [...[...picked.values()].map(n => ({ ...n, id: ++seq })), ...kept];
+    host.children = [fav, ...host.children.filter(c => c !== fav)];
+    return { ...doc, root };
+  }
+
+  /* ---------- 불러오기와 내보내기 ---------- */
+  /* 복사본은 다시 링크로 늘리지 않고 별표로 되돌린다. */
+  function importHtml(lib, text) {
+    const doc = parse(text);
+    const skip = copies(doc.root);
+    if (skip.size) {
+      for (const { node } of links(doc.root)) if (skip.has(node.id)) lib.stars.add(urlKey(node));
+      const fav = favFolder(doc.root);
+      remove(doc.root, skip);
+      if (!fav.children.length) remove(doc.root, new Set([fav.id]));
+    }
+    return merge(lib, doc.root);
+  }
+  function exportHtml(lib, { favorites = false, now } = {}) {
+    const root = clone(lib.root);
+    const box = inbox(root);
+    root.children = root.children.filter(c => c !== box);
+    if (box.children.length) root.children.push(box);
+    const doc = { preamble: PREAMBLE, eol: '\r\n', root };
+    return serialize(favorites ? withFavorites(doc, lib.stars, now) : doc);
+  }
+
+  /* 저장과 백업은 같은 형식이다. */
+  function toBackup(lib) {
+    const pack = n => ({
+      type: n.type, name: isInbox(n) ? STORED_INBOX_NAME : n.name, attrs: n.attrs,
+      ...(n.system && { system: n.system }), ...(n.memo && { memo: n.memo }), ...(n.desc && { desc: n.desc }),
+      ...(n.children && { children: n.children.map(pack) }),
+    });
+    return JSON.stringify({ app: STORE_APP, version: STORE_VERSION, root: pack(lib.root), stars: [...lib.stars] });
+  }
+  function fromBackup(text) {
+    const fail = () => { throw new Error('백업 파일이 아닙니다.'); };
+    let data;
+    try { data = JSON.parse(text); } catch { fail(); }
+    if (data?.app !== STORE_APP || data.version !== STORE_VERSION || !Array.isArray(data.stars)) fail();
+    const unpack = n => {
+      if (!n || (n.type !== 'link' && n.type !== 'folder') || typeof n.name !== 'string' || !Array.isArray(n.attrs)) fail();
+      if (!n.attrs.every(a => Array.isArray(a) && /^[^\s=<>"'\/]+$/.test(a[0]) && typeof a[1] === 'string')) fail();
+      const out = { id: ++seq, type: n.type, name: n.name, attrs: n.attrs.map(a => [a[0], a[1]]) };
+      if (n.system === 'inbox' && n.type === 'folder') Object.assign(out, { system: 'inbox', name: INBOX_NAME });
+      if (typeof n.memo === 'string' && n.memo) out.memo = n.memo;
+      if (typeof n.desc === 'string' && n.desc) out.desc = n.desc.replace(/</g, '');
+      if (n.type === 'folder') {
+        if (!Array.isArray(n.children)) fail();
+        out.children = n.children.map(unpack);
+      }
+      return out;
+    };
+    const root = unpack(data.root);
+    if (root.type !== 'folder') fail();
+    if (!inbox(root)) root.children.unshift(newInbox());
+    return { root, stars: new Set(data.stars.filter(s => typeof s === 'string')) };
+  }
+  /* 새 저장이 없을 때만 예전 별표 저장(주소 배열)을 옮겨 온다. */
+  function loadLibrary(stored, legacyStars) {
+    if (stored !== null && stored !== undefined) return fromBackup(stored);
+    const lib = emptyLibrary();
+    try { for (const key of JSON.parse(legacyStars || '[]')) if (typeof key === 'string') lib.stars.add(key); } catch {}
+    return lib;
+  }
+
+  return { parse, serialize, entries, find, countLinks, isToolbar, isInbox, inbox, attr, href, urlKey, domain, duplicates, extraCopies, domains, emptyFolders, stats, matches, remove, move, addFolder, deleteFolder, clone, pruneStars, starred, parseLine, parseBulk, addLinks, emptyLibrary, mergeBackup, importHtml, exportHtml, toBackup, fromBackup, loadLibrary };
+})();
+</script>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const DRAG = 'application/x-bookmark';
+const STORE = 'edge-favorites:library';
+const LEGACY_STARS = 'edge-favorites:stars';
+const ICONS = {
+  edit: 'M11 2.5l2.5 2.5L6 12.5l-3.2.7.7-3.2z',
+  chevron: 'M6 4l4 4-4 4',
+  folder: 'M2 4.5h4l1.5 1.5H14v6.5H2z',
+  star: 'M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3l-3.7 2 .8-4.1L2 6.3l4.2-.5z',
+  note: 'M3 2.5h10v7.5l-3.5 3.5H3zM9.5 13.5V10H13M5.5 5.5h5M5.5 8h3',
+  inbox: 'M2 9l2-5.5h8L14 9v4H2zM2 9h3.5l1 1.5h3l1-1.5H14',
+};
+
+let lib, view, current, query = '', renaming = null, openMemo = null;
+let history = [], selected = new Set(), expanded = new Set(), openDomains = new Set(), visible = [], dupIds = new Set();
+let canSave = true, saveFailed = false;
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k.includes('-') || k === 'role') n.setAttribute(k, v);
+    else n[k] = v;
+  }
+  n.append(...kids.filter(k => k !== null && k !== undefined && k !== false));
+  return n;
+}
+function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+const button = (text, onclick, cls = '', extra = {}) => el('button', { type: 'button', className: 'btn ' + cls, onclick, ...extra }, text);
+const homeFolder = () => (lib.root.children.find(c => c.type === 'folder' && Core.isToolbar(c)) || lib.root).id;
+const entryOf = id => Core.entries(lib.root).find(e => e.node.id === id);
+
+/* ---------- 저장 ---------- */
+function persist() {
+  if (!canSave) return;
+  try {
+    localStorage.setItem(STORE, Core.toBackup(lib));
+    saveFailed = false;
+  } catch {
+    if (!saveFailed && !$('dialog').open) ask('저장하지 못했습니다. 백업 JSON을 내보내 두세요.', null, []);
+    saveFailed = true;
+  }
+}
+function start() {
+  let raw = null, damaged = false;
+  try {
+    raw = localStorage.getItem(STORE);
+    lib = Core.loadLibrary(raw, localStorage.getItem(LEGACY_STARS));
+  } catch {
+    lib = Core.emptyLibrary();
+    damaged = true;
+    /* 읽지 못한 원문은 따로 남긴다. 남기지 못하면 덮어쓰지 않는다. */
+    try { localStorage.setItem(`${STORE}:damaged`, raw); } catch { canSave = false; }
+  }
+  if (raw === null && !damaged) persist();
+  view = Core.starred(lib.root, lib.stars).length ? 'star' : 'folder';
+  current = homeFolder();
+  expanded = new Set([lib.root.id, current]);
+  render();
+  if (damaged) ask('저장된 데이터를 읽지 못했습니다.', null, []);
+}
+
+/* ---------- 변경과 실행 취소 ---------- */
+const snapshot = () => ({ root: Core.clone(lib.root), stars: new Set(lib.stars) });
+function remember(state) {
+  history.push(state);
+  if (history.length > 100) history.shift();
+  $('undo').disabled = false;
+}
+function change(fn, { keepSelection = false, keepStars = false } = {}) {
+  const before = snapshot();
+  if (fn(lib) === false) return false;
+  if (!keepStars) Core.pruneStars(before.root, lib);
+  remember(before);
+  persist();
+  if (!keepSelection) selected.clear();
+  render();
+  return true;
+}
+function undo() {
+  const prev = history.pop();
+  if (!prev) return;
+  Object.assign(lib, prev);
+  persist();
+  selected.clear();
+  renaming = openMemo = null;
+  render();
+}
+
+/* ---------- 대화상자 ---------- */
+function ask(title, body, choices) {
+  const dlg = $('dialog');
+  return new Promise(resolve => {
+    const actions = el('div', { className: 'actions' },
+      el('button', { className: 'btn', value: '' }, choices.length ? '취소' : '확인'),
+      ...choices.map(([value, label, cls, focus]) => {
+        const b = el('button', { className: 'btn ' + cls, value }, label);
+        if (focus) b.setAttribute('autofocus', '');
+        return b;
+      }));
+    dlg.replaceChildren(el('form', { method: 'dialog' }, el('h2', { id: 'dialog-title' }, title), body && el('div', { className: 'body' }, body), actions));
+    dlg.returnValue = '';
+    dlg.addEventListener('close', () => resolve(dlg.returnValue), { once: true });
+    dlg.showModal();
+  });
+}
+async function moveSelected() {
+  const folders = [{ node: lib.root, depth: 0 }, ...Core.entries(lib.root).filter(e => e.node.type === 'folder').map(e => ({ node: e.node, depth: e.path.length + 1 }))];
+  const body = el('div', {}, ...folders.map(({ node, depth }, i) => {
+    const label = el('label', {}, el('input', { type: 'radio', name: 'target', value: node.id, checked: i === 0 }), node === lib.root ? '최상위' : node.name);
+    label.style.paddingLeft = `${depth * 16}px`;
+    return label;
+  }));
+  const ids = new Set(selected);
+  if (await ask(`${ids.size}개 이동`, body, [['move', '이동', 'btn-primary']])) {
+    const target = Number(body.querySelector('input:checked').value);
+    change(l => Core.move(l.root, ids, target) > 0);
+  }
+}
+async function newFolder(parentId) {
+  const input = el('input', { type: 'text', placeholder: '폴더 이름', 'aria-label': '폴더 이름' });
+  const done = ask(parentId === lib.root.id ? '새 폴더' : '새 하위 폴더', input, [['make', '만들기', 'btn-primary']]);
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    $('dialog').querySelector('button[value="make"]').click();
+  });
+  const choice = await done;
+  const name = input.value.trim();
+  if (!choice || !name) return;
+  let made;
+  if (change(l => !!(made = Core.addFolder(l.root, parentId, name)))) select(made.id);
+}
+async function removeFolder(node) {
+  const count = Core.countLinks(node);
+  let toInbox = false;
+  if (count) {
+    const choice = await ask(`‘${node.name}’ 폴더 삭제`, el('p', {}, `링크 ${count}개가 들어 있습니다.`),
+      [['all', '함께 삭제', 'btn-danger'], ['inbox', '정리할 링크로 옮기고 삭제', 'btn-primary', true]]);
+    if (!choice) return;
+    toInbox = choice === 'inbox';
+  }
+  const parent = entryOf(node.id)?.parent;
+  if (!parent) return;
+  current = parent.id;
+  change(l => Core.deleteFolder(l.root, node.id, toInbox));
+}
+
+/* ---------- 추가 ---------- */
+function add(items) {
+  view = 'inbox';
+  query = $('search').value = '';
+  change(l => { Core.addLinks(l, items); });
+  $('list').scrollTop = 0;
+}
+async function bulkAdd(initial = '') {
+  const area = el('textarea', { rows: 10, value: initial, spellcheck: false, 'aria-label': '주소 목록' });
+  const error = el('p', { className: 'error', role: 'alert' });
+  const done = ask('일괄 추가', el('div', {}, area, error), [['add', '추가', 'btn-primary']]);
+  const ok = $('dialog').querySelector('button[value="add"]');
+  const update = () => {
+    const { items, bad } = Core.parseBulk(area.value);
+    ok.disabled = !items.length;
+    ok.textContent = items.length ? `${items.length}개 추가` : '추가';
+    error.textContent = bad.length ? `주소를 찾지 못한 줄: ${bad.join(', ')}` : '';
+    error.hidden = !bad.length;
+  };
+  area.addEventListener('input', update);
+  update();
+  area.focus();
+  if (await done) add(Core.parseBulk(area.value).items);
+}
+
+/* ---------- 불러오기와 내보내기 ---------- */
+async function restore(other) {
+  const choice = await ask('백업 불러오기', el('p', {}, `링크 ${Core.stats(other.root).links}개`),
+    [['replace', '덮어쓰기', 'btn-danger'], ['merge', '합치기', 'btn-primary']]);
+  if (!choice) return;
+  let result;
+  change(l => {
+    if (choice === 'replace') Object.assign(l, other);
+    else result = Core.mergeBackup(l, other);
+  }, { keepStars: true });
+  if (choice === 'replace') {
+    current = homeFolder();
+    expanded = new Set([lib.root.id, current]);
+    render();
+  }
+  if (result) await report(result);
+}
+const report = ({ added, skipped }) => ask(`새로 들어온 항목 ${added}개, 건너뛴 항목 ${skipped}개`, null, []);
+async function load(file) {
+  if (!file) return;
+  $('import-btn').setAttribute('aria-busy', 'true');
+  try {
+    const text = (await file.text()).replace(/^﻿/, '');
+    if (/^\s*[[{]/.test(text)) await restore(Core.fromBackup(text));
+    else {
+      let result;
+      change(l => { result = Core.importHtml(l, text); });
+      view = 'folder';
+      query = $('search').value = '';
+      current = homeFolder();
+      expanded.add(lib.root.id).add(current);
+      render();
+      await report(result);
+    }
+  } catch (err) {
+    await ask(err.message, null, []);
+  } finally {
+    $('import-btn').removeAttribute('aria-busy');
+  }
+}
+function download(text, name, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el('a', { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const today = () => new Date().toLocaleDateString('sv-SE');
+
+/* ---------- 이름 바꾸기 ---------- */
+function renameInput(node) {
+  let done = false;
+  const finish = commit => {
+    if (done) return;
+    done = true;
+    renaming = null;
+    const name = input.value.replace(/[\r\n]+/g, ' ').trim();
+    if (commit && name && name !== node.name) change(l => { Core.find(l.root, node.id).name = name; });
+    else render();
+  };
+  const input = el('input', {
+    type: 'text', value: node.name, 'aria-label': '새 이름',
+    onkeydown: e => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter') finish(true);
+      if (e.key === 'Escape') finish(false);
+    },
+    onblur: () => { if (input.isConnected) finish(true); },
+  });
+  return input;
+}
+function startRename(id) {
+  renaming = id;
+  render();
+  const input = document.querySelector('[aria-label="새 이름"]');
+  input?.focus();
+  input?.select();
+}
+
+/* ---------- 메모 ---------- */
+function toggleMemo(id) {
+  openMemo = openMemo === id ? null : id;
+  renderMain();
+  const area = $('memo-input');
+  if (area) {
+    area.focus();
+    area.setSelectionRange(area.value.length, area.value.length);
+  } else {
+    $('list').querySelector(`[data-f="note-${id}"]`)?.focus();
+  }
+}
+/* 입력하는 즉시 저장한다. 한 번 연 동안의 수정은 실행 취소 한 단계다. */
+function memoEditor(node, preview, noteButton) {
+  let recorded = false;
+  const area = el('textarea', {
+    id: 'memo-input', rows: 3, maxLength: 2000, value: node.memo || '', 'aria-label': `${node.name} 메모`,
+    oninput: () => {
+      const target = Core.find(lib.root, node.id);
+      if (!target) return;
+      if (!recorded) { remember(snapshot()); recorded = true; }
+      const memo = area.value.trim() ? area.value : '';
+      if (memo) target.memo = memo; else delete target.memo;
+      persist();
+      preview.textContent = memo.trim().split('\n')[0];
+      preview.hidden = !memo;
+      noteButton.classList.toggle('on', !!memo);
+    },
+    onkeydown: e => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); toggleMemo(node.id); }
+    },
+  });
+  area.dataset.f = `memo-${node.id}`;
+  return el('div', { className: 'memo-edit' }, area, button('완료', () => toggleMemo(node.id)));
+}
+
+/* ---------- 그리기 ---------- */
+function select(id) {
+  const node = Core.find(lib.root, id);
+  if (!node) return;
+  view = Core.isInbox(node) ? 'inbox' : 'folder';
+  if (view === 'folder') current = id;
+  selected.clear(); renaming = openMemo = null;
+  query = $('search').value = '';
+  for (let e = entryOf(id); e; e = entryOf(e.parent.id)) expanded.add(e.parent.id);
+  expanded.add(id);
+  render();
+}
+function onDrop(node, handler) {
+  node.addEventListener('dragover', e => {
+    if (!e.dataTransfer.types.includes(DRAG)) return;
+    e.preventDefault();
+    node.classList.add('drop-over');
+  });
+  node.addEventListener('dragleave', () => node.classList.remove('drop-over'));
+  node.addEventListener('drop', e => {
+    const data = e.dataTransfer.getData(DRAG);
+    if (!data) return;
+    e.preventDefault();
+    node.classList.remove('drop-over');
+    handler(new Set(JSON.parse(data)));
+  });
+}
+const moveTo = folderId => ids => change(l => Core.move(l.root, ids, folderId) > 0);
+function starDropped(ids) {
+  change(l => {
+    const before = l.stars.size;
+    for (const e of Core.entries(l.root)) if (ids.has(e.node.id)) l.stars.add(Core.urlKey(e.node));
+    return l.stars.size > before;
+  }, { keepSelection: true });
+}
+function treeButton(label, count, isCurrent, onclick) {
+  return el('button', { type: 'button', className: 'folder-btn', title: label, 'aria-current': String(isCurrent), onclick },
+    el('span', {}, label), el('span', { className: 'num' }, String(count)));
+}
+function treeItem(node, lead) {
+  const subs = node.children.filter(c => c.type === 'folder' && !Core.isInbox(c));
+  const open = expanded.has(node.id);
+  const twist = el('button', {
+    type: 'button', className: 'icon-btn twist', 'aria-label': `${node.name} 펼치기`, 'aria-expanded': String(open),
+    onclick: () => { open ? expanded.delete(node.id) : expanded.add(node.id); renderTree(); },
+  }, icon('chevron'));
+  if (!subs.length) { twist.setAttribute('data-leaf', ''); twist.tabIndex = -1; }
+  const isCurrent = !query && (Core.isInbox(node) ? view === 'inbox' : view === 'folder' && current === node.id);
+  const btn = treeButton(node.name, Core.countLinks(node), isCurrent, () => select(node.id));
+  onDrop(btn, moveTo(node.id));
+  return el('li', {}, el('div', { className: 'node' }, lead && !subs.length ? lead : twist, btn),
+    subs.length > 0 && open && el('ul', {}, ...subs.map(c => treeItem(c))));
+}
+function renderTree() {
+  const scroll = $('tree').scrollTop;
+  const lead = name => el('span', { className: 'lead' }, icon(name));
+  const star = treeButton('자주 가는', Core.starred(lib.root, lib.stars).length, !query && view === 'star', () => showView('star'));
+  onDrop(star, starDropped);
+  $('tree').replaceChildren(
+    el('ul', {}, el('li', {}, el('div', { className: 'node' }, lead('star'), star)), treeItem(Core.inbox(lib.root), lead('inbox'))),
+    el('hr'),
+    el('ul', {}, treeItem(lib.root)));
+  $('tree').scrollTop = scroll;
+}
+
+function iconButton(name, label, key, onclick, extra = {}) {
+  const b = el('button', { type: 'button', className: 'icon-btn', title: label, onclick, ...extra }, icon(name));
+  b.dataset.f = key;
+  return b;
+}
+function linkRow(entry, showPath) {
+  const { node, path } = entry;
+  visible.push(node.id);
+  const iconData = Core.attr(node, 'ICON');
+  const added = Number(Core.attr(node, 'ADD_DATE'));
+  const key = Core.urlKey(node);
+  const editing = renaming === node.id;
+  const where = path.join(' / ') || '최상위';
+  const box = el('input', {
+    type: 'checkbox', checked: selected.has(node.id), 'aria-label': `${node.name} 선택`,
+    onchange: () => { box.checked ? selected.add(node.id) : selected.delete(node.id); row.classList.toggle('selected', box.checked); syncSelection(); },
+  });
+  box.dataset.id = node.id;
+  box.dataset.f = `box-${node.id}`;
+  const preview = el('span', { className: 'memo', hidden: !node.memo }, (node.memo || '').trim().split('\n')[0]);
+  const noteButton = iconButton('note', '메모', `note-${node.id}`, () => toggleMemo(node.id),
+    { className: 'icon-btn note' + (node.memo ? ' on' : ''), 'aria-label': `${node.name} 메모`, 'aria-expanded': String(openMemo === node.id) });
+  const text = el('div', { className: 'text body-col', onclick: e => { if (!e.target.closest('input') && !String(getSelection())) toggleMemo(node.id); } },
+    editing ? renameInput(node) : el('div', { className: 'name-line' },
+      el('span', { className: 'name', title: node.name }, node.name || Core.href(node)),
+      view !== 'dup' && dupIds.has(node.id) && el('span', { className: 'tag' }, '중복')),
+    el('span', { className: 'url', title: Core.href(node) }, Core.href(node)),
+    preview);
+  const row = el('div', {
+    className: 'row' + (selected.has(node.id) ? ' selected' : ''), draggable: !editing,
+    ondragstart: e => {
+      const ids = selected.has(node.id) ? [...selected] : [node.id];
+      e.dataTransfer.setData(DRAG, JSON.stringify(ids));
+      e.dataTransfer.effectAllowed = 'move';
+    },
+  },
+    box,
+    /^data:image\//i.test(iconData) ? el('img', { className: 'fav', src: iconData, alt: '', draggable: false }) : el('span'),
+    text,
+    el('div', { className: 'text domain-col' },
+      el('span', { className: 'domain', title: Core.domain(node) }, Core.domain(node)),
+      showPath && el('span', { className: 'where', title: where }, where)),
+    el('span', { className: 'date' }, added ? new Date(added * 1000).toLocaleDateString('sv-SE') : ''),
+    iconButton('star', '자주 가는', `star-${node.id}`, () => change(l => { l.stars.has(key) ? l.stars.delete(key) : l.stars.add(key); }, { keepSelection: true, keepStars: true }),
+      { className: 'icon-btn star', 'aria-label': `${node.name} 자주 가는`, 'aria-pressed': String(lib.stars.has(key)) }),
+    noteButton,
+    iconButton('edit', '이름 바꾸기', `edit-${node.id}`, () => startRename(node.id), { 'aria-label': `${node.name} 이름 바꾸기` }));
+  if (openMemo !== node.id) return row;
+  const both = document.createDocumentFragment();
+  both.append(row, memoEditor(node, preview, noteButton));
+  return both;
+}
+function folderRow(node) {
+  const btn = el('button', { type: 'button', className: 'folder-btn', onclick: () => select(node.id) },
+    el('span', {}, node.name), el('span', { className: 'num' }, `${Core.countLinks(node)}개`));
+  const row = el('div', { className: 'row folder-row' }, icon(Core.isInbox(node) ? 'inbox' : 'folder'), btn);
+  onDrop(row, moveTo(node.id));
+  return row;
+}
+const matches = node => Core.matches(node, query);
+const emptyState = (text, ...kids) => el('div', { className: 'empty' }, el('p', {}, text), ...kids);
+
+function syncSelection() {
+  const all = $('select-all');
+  if (!all) return;
+  const n = selected.size;
+  all.checked = n > 0 && n === visible.length;
+  all.indeterminate = n > 0 && n < visible.length;
+  $('act-move').disabled = $('act-delete').disabled = !n;
+  $('act-delete').textContent = n ? `${n}개 삭제` : '삭제';
+}
+function selectionTools() {
+  return [
+    button('이동', moveSelected, '', { id: 'act-move' }),
+    button('삭제', () => { const ids = new Set(selected); change(l => { Core.remove(l.root, ids); }); }, 'btn-danger', { id: 'act-delete' }),
+  ];
+}
+const selectAll = () => el('input', {
+  type: 'checkbox', id: 'select-all', 'aria-label': '모두 선택',
+  onchange: e => { selected = new Set(e.target.checked ? visible : []); renderMain(); },
+});
+function pickFile(accept) {
+  $('file').accept = accept;
+  $('file').click();
+}
+
+/* 목록 하나로 보여주는 보기. 검색 중이면 pool 안의 일치 항목만 남긴다. */
+function flatView(title, pool, showPath, emptyText, extra = []) {
+  const shown = pool.filter(e => matches(e.node));
+  return {
+    items: shown.length ? shown.map(e => linkRow(e, showPath)) : [emptyState(query ? '검색 결과가 없습니다' : emptyText)],
+    tools: [selectAll(), el('h2', {}, `${title} ${shown.length}개`), ...extra, ...selectionTools()],
+  };
+}
+function folderView() {
+  let node = Core.find(lib.root, current);
+  if (!node) { current = lib.root.id; node = lib.root; }
+  const all = Core.entries(lib.root);
+  if (query) return flatView('검색 결과', all.filter(e => e.node.type === 'link'), true, '');
+  const entry = all.find(e => e.node === node);
+  const full = entry ? [...entry.path, node.name] : [];
+  const isRoot = node === lib.root;
+  const system = isRoot || Core.isInbox(node);
+  const items = node.children.map(c => c.type === 'folder' ? folderRow(c) : linkRow({ node: c, path: full }, false));
+  const s = Core.stats(lib.root);
+  if (isRoot && !s.links && !s.folders) items.splice(0, items.length, emptyState('링크가 없습니다', button('즐겨찾기 HTML 불러오기', () => pickFile('.html,.htm,text/html'))));
+  else if (!node.children.length) items.push(emptyState('빈 폴더입니다'));
+  return {
+    items,
+    tools: [
+      selectAll(),
+      renaming === node.id ? el('h2', {}, renameInput(node)) : el('h2', { title: full.join(' / ') }, node.name),
+      !system && iconButton('edit', '폴더 이름 바꾸기', 'rename-folder', () => startRename(node.id), { 'aria-label': '폴더 이름 바꾸기' }),
+      !system && button('하위 폴더', () => newFolder(node.id)),
+      !system && !Core.isToolbar(node) && button('폴더 삭제', () => removeFolder(node)),
+      ...selectionTools(),
+    ],
+  };
+}
+function dupView() {
+  const groups = Core.duplicates(lib.root).filter(([, g]) => g.some(e => matches(e.node)));
+  const items = groups.map(([url, group]) => el('section', { className: 'group' },
+    el('div', { className: 'group-head' },
+      el('span', { className: 'title url', title: url }, url),
+      el('span', { className: 'times' }, `${group.length}번`)),
+    ...group.map(e => linkRow(e, true))));
+  if (!groups.length) items.push(emptyState(query ? '검색 결과가 없습니다' : '중복 주소가 없습니다'));
+  const keepOne = () => {
+    const extra = Core.extraCopies(lib.root);
+    selected = new Set(visible.filter(id => extra.has(id)));
+    renderMain();
+  };
+  return { items, tools: [selectAll(), el('h2', {}, '중복 주소'), button('하나씩 남기고 선택', keepOne, '', { disabled: !groups.length }), ...selectionTools()] };
+}
+function emptyView() {
+  const empties = Core.emptyFolders(lib.root);
+  const items = empties.filter(e => matches(e.node)).map(e => el('div', { className: 'row empty-row' },
+    el('div', { className: 'text' },
+      el('span', { className: 'name' }, e.node.name),
+      el('span', { className: 'where' }, e.path.join(' / ') || '최상위')),
+    button('삭제', () => change(l => { Core.remove(l.root, new Set([e.node.id])); }), 'btn-danger')));
+  if (!items.length) items.push(emptyState(query ? '검색 결과가 없습니다' : '빈 폴더가 없습니다'));
+  const removeAll = () => change(l => { Core.remove(l.root, new Set(empties.map(e => e.node.id))); });
+  return { items, tools: [el('h2', {}, '빈 폴더'), button('모두 삭제', removeAll, 'btn-danger', { disabled: !empties.length })] };
+}
+function domainView() {
+  const groups = Core.domains(lib.root).map(([d, g]) => [d, g.filter(e => matches(e.node))]).filter(([, g]) => g.length);
+  const items = groups.map(([name, group]) => {
+    const open = !!query || openDomains.has(name);
+    const toggle = el('button', {
+      type: 'button', className: 'group-toggle', 'aria-expanded': String(open),
+      onclick: () => { open ? openDomains.delete(name) : openDomains.add(name); renderMain(); },
+    }, icon('chevron'), el('span', { className: 'title' }, name), el('span', { className: 'num' }, `${group.length}개`));
+    toggle.dataset.f = `domain-${name}`;
+    return el('section', { className: 'group' },
+      el('div', { className: 'group-head' }, toggle),
+      ...(open ? group.map(e => linkRow(e, true)) : []));
+  });
+  if (!groups.length) items.push(emptyState(query ? '검색 결과가 없습니다' : '링크가 없습니다'));
+  return { items, tools: [selectAll(), el('h2', {}, `도메인 ${groups.length}개`), ...selectionTools()] };
+}
+function renderMain() {
+  const list = $('list');
+  const scroll = list.scrollTop;
+  const focused = document.activeElement?.dataset?.f;
+  visible = [];
+  dupIds = new Set(Core.duplicates(lib.root).flatMap(([, g]) => g.map(e => e.node.id)));
+  const clearStars = () => change(l => { l.stars.clear(); }, { keepStars: true });
+  const { items, tools } =
+    view === 'star' ? flatView('자주 가는', Core.starred(lib.root, lib.stars), true, '자주 가는 항목이 없습니다', [button('자주 가는 전체 해제', clearStars, '', { disabled: !lib.stars.size })])
+    : view === 'inbox' ? flatView('정리할 링크', Core.entries(Core.inbox(lib.root)).filter(e => e.node.type === 'link'), false, '정리할 링크가 비어 있습니다')
+    : view === 'dup' ? dupView()
+    : view === 'empty' ? emptyView()
+    : view === 'domain' ? domainView()
+    : folderView();
+  selected = new Set([...selected].filter(id => visible.includes(id)));
+  $('head').replaceChildren(...tools.filter(Boolean));
+  list.replaceChildren(...items);
+  list.scrollTop = scroll;
+  for (const box of list.querySelectorAll('input[data-id]')) box.checked = selected.has(Number(box.dataset.id));
+  syncSelection();
+  if (focused) list.querySelector(`[data-f="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+}
+function render() {
+  const s = Core.stats(lib.root);
+  $('n-star').textContent = Core.starred(lib.root, lib.stars).length;
+  $('n-links').textContent = s.links;
+  $('n-inbox').textContent = Core.countLinks(Core.inbox(lib.root));
+  $('n-folders').textContent = s.folders;
+  $('n-dup').textContent = s.duplicates;
+  $('n-empty').textContent = s.empty;
+  $('undo').disabled = !history.length;
+  for (const tab of document.querySelectorAll('.tab')) tab.setAttribute('aria-selected', String(tab.dataset.view === view));
+  renderTree();
+  renderMain();
+}
+function showView(next) {
+  view = next;
+  selected.clear();
+  renaming = openMemo = null;
+  render();
+  $('list').scrollTop = 0;
+}
+
+/* ---------- 이벤트 ---------- */
+$('undo').onclick = undo;
+$('new-folder').onclick = () => newFolder(lib.root.id);
+$('bulk').onclick = () => bulkAdd();
+$('search').oninput = e => { query = e.target.value.trim().toLowerCase(); selected.clear(); openMemo = null; renderTree(); renderMain(); $('list').scrollTop = 0; };
+for (const tab of document.querySelectorAll('.tab')) tab.onclick = () => showView(tab.dataset.view);
+
+$('add').onsubmit = e => {
+  e.preventDefault();
+  const raw = $('add-url').value.trim();
+  const parsed = raw && Core.parseLine(raw);
+  $('add-error').hidden = !!parsed;
+  if (!parsed) {
+    $('add-error').textContent = raw ? '주소 형식이 아닙니다.' : '주소를 입력하세요.';
+    $('add-url').focus();
+    return;
+  }
+  add([{ url: parsed.url, name: $('add-name').value.trim() || parsed.name, memo: $('add-memo').value.trim() }]);
+  $('add').reset();
+  $('add-url').focus();
+};
+$('add-url').oninput = () => { $('add-error').hidden = true; };
+$('add-url').onpaste = e => {
+  const text = e.clipboardData.getData('text');
+  if (!text.trim().includes('\n')) return;
+  e.preventDefault();
+  bulkAdd(text);
+};
+
+for (const kind of ['import', 'export']) {
+  const menu = $(`${kind}-menu`), opener = $(`${kind}-btn`);
+  menu.addEventListener('beforetoggle', e => {
+    if (e.newState !== 'open') return;
+    const r = opener.getBoundingClientRect();
+    menu.style.top = `${r.bottom + 4}px`;
+    menu.style.right = `${document.documentElement.clientWidth - r.right}px`;
+  });
+}
+for (const item of $('import-menu').querySelectorAll('button')) item.onclick = () => { $('import-menu').hidePopover(); pickFile(item.dataset.accept); };
+$('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+$('export-json').onclick = () => { $('export-menu').hidePopover(); download(Core.toBackup(lib), `linkbox_backup_${today()}.json`, 'application/json'); };
+$('export-html').onclick = () => { $('export-menu').hidePopover(); download(Core.exportHtml(lib, { favorites: $('with-fav').checked }), `favorites_${today()}.html`, 'text/html;charset=utf-8'); };
+
+const hasFile = e => e.dataTransfer?.types.includes('Files');
+addEventListener('dragover', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.add('file-over'); } });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('file-over'); });
+addEventListener('drop', e => {
+  document.body.classList.remove('file-over');
+  if (!hasFile(e)) return;
+  e.preventDefault();
+  if (!$('dialog').open) load(e.dataTransfer.files[0]);
+});
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !e.target.matches?.('input[type="text"], input[type="search"], textarea') && !$('dialog').open) {
+    e.preventDefault();
+    undo();
+  }
+});
+addEventListener('beforeunload', e => { if (saveFailed || !canSave) e.preventDefault(); });
+/* 다른 탭에서 저장하면 따라간다. 덮어써서 잃지 않게 한다. */
+addEventListener('storage', e => {
+  if (e.key !== STORE || e.newValue === null) return;
+  try { lib = Core.fromBackup(e.newValue); } catch { return; }
+  history = [];
+  selected.clear();
+  renaming = openMemo = null;
+  current = homeFolder();
+  expanded = new Set([lib.root.id, current]);
+  render();
+});
+
+start();
+})();
+</script>
+
+<script>
+/* 별밭. 별은 한 번만 그리고, 별똥별이 지나갈 때만 다시 그린다. */
+(() => {
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+const css = getComputedStyle(document.documentElement);
+const STAR = css.getPropertyValue('--color-star'), METEOR = css.getPropertyValue('--color-meteor');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const stars = document.createElement('canvas');
+let w = 0, h = 0, timer = 0, frame = 0;
+
+function paintStars() {
+  const dpr = devicePixelRatio || 1;
+  w = innerWidth; h = innerHeight;
+  canvas.width = stars.width = w * dpr;
+  canvas.height = stars.height = h * dpr;
+  const s = stars.getContext('2d');
+  s.scale(dpr, dpr);
+  s.fillStyle = STAR;
+  for (let i = 0; i < w * h / 5200; i++) {
+    s.globalAlpha = 0.12 + Math.random() ** 3 * 0.55;
+    s.beginPath();
+    s.arc(Math.random() * w, Math.random() * h, 0.4 + Math.random() ** 4 * 0.9, 0, Math.PI * 2);
+    s.fill();
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  rest();
+}
+function rest() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(stars, 0, 0, w, h);
+}
+function meteor() {
+  const x = w * (0.2 + Math.random() * 0.8), y = h * Math.random() * 0.35;
+  const angle = Math.PI * (0.78 + Math.random() * 0.1), length = 90 + Math.random() * 80, travel = 280 + Math.random() * 220;
+  const dx = Math.cos(angle), dy = Math.sin(angle), start = performance.now();
+  const step = now => {
+    const t = Math.max(0, Math.min((now - start) / 1100, 1));
+    rest();
+    if (t >= 1) return schedule();
+    const hx = x + dx * travel * t, hy = y + dy * travel * t;
+    const g = ctx.createLinearGradient(hx, hy, hx - dx * length, hy - dy * length);
+    g.addColorStop(0, METEOR);
+    g.addColorStop(1, 'transparent');
+    ctx.globalAlpha = Math.sin(Math.PI * t) * 0.55;
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hx, hy);
+    ctx.lineTo(hx - dx * length, hy - dy * length);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+}
+function schedule(delay = 7000 + Math.random() * 10000) {
+  clearTimeout(timer);
+  if (!still.matches && !document.hidden) timer = setTimeout(meteor, delay);
+}
+function restart() {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  rest();
+  schedule(2500);
+}
+addEventListener('resize', () => { paintStars(); restart(); });
+document.addEventListener('visibilitychange', restart);
+still.addEventListener('change', restart);
+paintStars();
+schedule(2500);
+})();
+</script>
+</body>
+</html>

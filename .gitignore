@@ -1,0 +1,8 @@
+# 개인 즐겨찾기 내보내기 파일
+즐겨찾기_*.html
+
+.hallmark/
+
+# 백업 JSON
+link*.json
+backup*.json
