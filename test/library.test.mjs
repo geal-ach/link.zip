@@ -218,3 +218,35 @@ test('중복에서 하나씩 남길 때 메모가 있는 항목은 잃지 않는
   named(lib, 'GitHub').memo = '이것도';
   assert.equal(Core.extraCopies(lib.root).has(named(lib, 'GitHub').id), false);
 });
+
+// 사파리 내보내기는 전체를 감싸는 <DL>이 없다.
+const safari = (...body) => ['<!DOCTYPE NETSCAPE-Bookmark-file-1>', '<HTML>',
+  '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">', '<Title>Bookmarks</Title>', '<H1>Bookmarks</H1>',
+  ...body, '</HTML>'].join('\n');
+const dtLink = name => `<DT><A HREF="https://${name}.test/">${name}</A>`;
+const dtFolder = (name, ...body) => [`<DT><H3 FOLDED>${name}</H3>`, '<DL><p>', ...body, '</DL><p>'].join('\n');
+const read1 = text => { const lib = Core.emptyLibrary(); Core.importHtml(lib, text); return tree(lib).slice(1); };
+
+test('사파리: 폴더 안 링크를 폴더 구조째 모두 읽는다', () => {
+  const text = safari(dtFolder('BookmarksBar', dtLink('a'), dtFolder('안쪽', dtLink('b'))), dtFolder('BookmarksMenu', dtLink('c')));
+  assert.deepEqual(read1(text), ['f:BookmarksBar', 'l:BookmarksBar/a', 'f:BookmarksBar/안쪽', 'l:BookmarksBar/안쪽/b', 'f:BookmarksMenu', 'l:BookmarksMenu/c']);
+});
+
+test('사파리: 최상위 링크와 폴더가 섞여 있어도 모두 읽는다', () => {
+  const text = safari(dtLink('first'), dtFolder('F', dtLink('in')), dtLink('middle'), dtFolder('빈'), dtLink('last'));
+  assert.deepEqual(read1(text), ['l:first', 'f:F', 'l:F/in', 'l:middle', 'f:빈', 'l:last']);
+});
+
+test('사파리: 폴더 없이 링크만 있어도 읽는다', () => {
+  assert.deepEqual(read1(safari(dtLink('a'), dtLink('b'))), ['l:a', 'l:b']);
+});
+
+test('감싸는 <DL>이 없는 파일도 폴더 안에서 끊기면 오류를 낸다', () => {
+  const cut = safari(dtLink('a'), '<DT><H3>F</H3>', '<DL><p>', dtLink('b'));
+  assert.throws(() => Core.parse(cut), /끊겨/);
+});
+
+test('북마크가 아닌 파일과 감싸는 <DL>이 닫히지 않은 파일은 거절한다', () => {
+  assert.throws(() => Core.parse('<html><a href="https://a.test/">a</a></html>'), /북마크/);
+  assert.throws(() => Core.parse(sample.slice(0, sample.lastIndexOf('</DL>'))), /끊겨/);
+});

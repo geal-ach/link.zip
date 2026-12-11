@@ -278,10 +278,12 @@ const Core = (() => {
 
   function parse(text) {
     text = text.replace(/^﻿/, '');
-    const start = text.search(/<DL\b/i);
+    /* 사파리는 전체를 감싸는 <DL>이 없다. 첫 목록이나 항목부터 읽는다. */
+    const start = text.search(/<(?:DL\b|DT>)/i);
     if (start < 0 || !/NETSCAPE-Bookmark-file|<DT>/i.test(text)) throw new Error('북마크 HTML 파일이 아닙니다.');
     const root = folder('즐겨찾기');
-    const stack = [];
+    const wrapped = /^<DL/i.test(text.slice(start));
+    const stack = wrapped ? [] : [root];
     let pending = null, last = null, closed = false;
     TOKEN.lastIndex = 0;
     const body = text.slice(start);
@@ -301,6 +303,7 @@ const Core = (() => {
       } else if (dd !== undefined) {
         if (last) last.desc = dd.trim();
       } else if (slash) {
+        if (!wrapped && stack.length === 1) continue;
         stack.pop();
         pending = null;
         if (!stack.length) { closed = true; break; }
@@ -309,7 +312,7 @@ const Core = (() => {
         pending = null;
       }
     }
-    if (!closed) throw new Error('파일이 중간에 끊겨 있습니다.');
+    if (wrapped ? !closed : stack.length > 1) throw new Error('파일이 중간에 끊겨 있습니다.');
     return { preamble: text.slice(0, start), eol: text.includes('\r\n') ? '\r\n' : '\n', root };
   }
 
